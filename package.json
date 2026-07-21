@@ -1,0 +1,49 @@
+{
+  "name": "pfcl",
+  "displayName": "PFCL",
+  "description": "PFCL language support: diagnostics, catalog completion, and hover via pfcl-lsp",
+  "version": "0.1.0",
+  "publisher": "vickov",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://codeberg.org/vickov/pfcl" },
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [{
+      "command": "pfcl.findByType",
+      "title": "PFCL: Find function by type"
+    }],
+    "languages": [{
+      "id": "pfcl",
+      "extensions": [".pfcl"],
+      "aliases": ["PFCL"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "pfcl",
+      "scopeName": "source.pfcl",
+      "path": "./syntaxes/pfcl.tmLanguage.json"
+    }],
+    "configuration": {
+      "title": "PFCL",
+      "properties": {
+        "pfcl.serverPath": {
+          "type": "string",
+          "default": "pfcl-lsp",
+          "description": "Path to the pfcl-lsp executable (default: found on PATH)."
+        },
+        "pfcl.catalogDirs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Catalog directories to load. Empty = <workspace root>/catalog."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}

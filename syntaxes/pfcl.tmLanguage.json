@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "PFCL",
+  "scopeName": "source.pfcl",
+  "patterns": [
+    { "name": "comment.line.double-dash.pfcl", "match": "--.*$" },
+    { "name": "string.quoted.double.pfcl", "begin": "\"", "end": "\"",
+      "patterns": [{ "name": "constant.character.escape.pfcl", "match": "\\\\." }] },
+    { "name": "keyword.control.pfcl", "match": "\\b(let|in|match|conditional|fix)\\b" },
+    { "name": "constant.language.pfcl", "match": "\\b(true|false|Nothing|Just)\\b" },
+    { "name": "constant.numeric.pfcl", "match": "\\b[0-9]+(\\.[0-9]+)?\\b" },
+    { "name": "entity.name.type.pfcl", "match": "\\b[A-Z][A-Za-z0-9_]*\\b" },
+    { "name": "entity.name.function.pfcl", "match": "\\b[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)+\\b" },
+    { "name": "keyword.operator.lambda.pfcl", "match": "\\\\|->" }
+  ]
+}
