@@ -2,7 +2,7 @@
   "name": "pfcl",
   "displayName": "PFCL",
   "description": "PFCL language support: diagnostics, catalog completion, and hover via pfcl-lsp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "vickov",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/vickov/pfcl-vscode" },
@@ -16,6 +16,9 @@
     "commands": [{
       "command": "pfcl.findByType",
       "title": "PFCL: Find function by type"
+    }, {
+      "command": "pfcl.eval",
+      "title": "PFCL: Evaluate document or selection"
     }],
     "languages": [{
       "id": "pfcl",
